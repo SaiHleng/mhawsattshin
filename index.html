@@ -1,0 +1,1578 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="ဆရာမှော်စက်ရှင်၏ ပညာဒါန ဂမ္ဘီရစာကြည့်တိုက် - ယတြာ၊ အစီအရင်၊ PDF စာအုပ်များ၊ FAQ နှင့် နေ့စဉ် ဂမ္ဘီရပြက္ခဒိန်">
+  <meta name="theme-color" content="#08080a">
+  <title>ဆရာမှော်စက်ရှင် · ပညာဒါန ဂမ္ဘီရစာကြည့်တိုက်</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070709;
+      --bg-elevated: #101014;
+      --bg-card: #15151a;
+      --bg-card-hover: #1b1b22;
+      --gold: #d4af37;
+      --gold-light: #f3d97b;
+      --gold-soft: #e8d48b;
+      --gold-dim: rgba(212, 175, 55, 0.12);
+      --gold-border: rgba(212, 175, 55, 0.24);
+      --gold-border-strong: rgba(212, 175, 55, 0.55);
+      --text: #f2efe9;
+      --text-muted: #a19d93;
+      --text-dim: #6e6a62;
+      --success: #4ade80;
+      --warning: #fbbf24;
+      --danger: #f87171;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 12px 36px rgba(0, 0, 0, 0.55);
+      --header-h: 70px;
+      --transition: 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Noto Sans Myanmar', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.72;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Ambient Luxury Background */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 75% 45% at 15% -5%, rgba(212, 175, 55, 0.08), transparent 55%),
+        radial-gradient(ellipse 60% 45% at 90% 105%, rgba(212, 175, 55, 0.05), transparent 50%);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.28); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+    /* Header & Navigation */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(9, 9, 12, 0.85);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--gold-border);
+      height: var(--header-h);
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .brand-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      object-fit: cover;
+      box-shadow: 0 0 16px rgba(212, 175, 55, 0.2);
+      transition: transform var(--transition);
+    }
+    .brand:hover .brand-avatar { transform: scale(1.05); }
+    .brand-name {
+      font-size: 1.08rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 0.02em;
+    }
+    .brand-sub { font-size: 0.7rem; color: var(--text-muted); }
+
+    .nav-desktop {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      list-style: none;
+    }
+    .nav-item {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+    .nav-item:hover { color: var(--text); background: rgba(255, 255, 255, 0.05); }
+    .nav-item.active {
+      color: var(--gold-light);
+      border-color: var(--gold-border-strong);
+      background: var(--gold-dim);
+      box-shadow: inset 0 0 12px rgba(212, 175, 55, 0.08);
+    }
+
+    .nav-toggle {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--gold-border);
+      color: var(--gold);
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      font-size: 1.25rem;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      transition: background var(--transition);
+    }
+    .nav-toggle:hover { background: var(--gold-dim); }
+
+    .nav-backdrop {
+      display: none;
+      position: fixed;
+      inset: var(--header-h) 0 0 0;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(4px);
+      z-index: 998;
+    }
+    .nav-backdrop.open { display: block; }
+
+    /* Dropdown */
+    .dropdown { position: relative; }
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: calc(100% + 8px);
+      min-width: 250px;
+      background: var(--bg-card);
+      border: 1px solid var(--gold-border-strong);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      z-index: 30;
+      animation: fadeScale 0.18s ease;
+    }
+    @keyframes fadeScale {
+      from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+      to { opacity: 1; transform: none; }
+    }
+    .dropdown.open .dropdown-menu { display: block; }
+    .dropdown-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      text-align: left;
+      padding: 13px 16px;
+      background: none;
+      border: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .dropdown-item:last-child { border-bottom: none; }
+    .dropdown-item:hover { background: var(--gold-dim); color: var(--gold-light); padding-left: 20px; }
+
+    /* Main Container */
+    .main { max-width: 1200px; margin: 0 auto; padding: 30px 20px 72px; }
+    .section { display: none; animation: fadeUp 0.35s ease; }
+    .section.active { display: block; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    /* Hero Banner */
+    .hero {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 24px;
+      align-items: center;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.11), var(--bg-card) 60%);
+      border: 1px solid var(--gold-border);
+      border-radius: 20px;
+      padding: 28px 30px;
+      margin-bottom: 32px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "✦";
+      position: absolute;
+      right: 24px;
+      top: 16px;
+      font-size: 3.5rem;
+      color: rgba(212, 175, 55, 0.06);
+      pointer-events: none;
+    }
+    .hero-avatar {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      border: 3px solid var(--gold);
+      object-fit: cover;
+      box-shadow: 0 0 0 6px rgba(212, 175, 55, 0.1), 0 10px 25px rgba(0, 0, 0, 0.5);
+    }
+    .hero h1 {
+      font-size: 1.42rem;
+      color: var(--gold-light);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .hero p {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+      line-height: 1.75;
+      max-width: 640px;
+    }
+
+    /* Section Header */
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .section-title {
+      font-size: 1.38rem;
+      font-weight: 700;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-title::before { content: "✦"; font-size: 0.95rem; }
+    .section-desc { color: var(--text-muted); font-size: 0.88rem; margin-top: 3px; }
+    .count-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--gold-border);
+      color: var(--gold-soft);
+      font-size: 0.8rem;
+      padding: 5px 12px;
+      border-radius: 99px;
+      font-weight: 500;
+    }
+
+    /* Category Filter Pills */
+    .cat-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .cat-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--gold-border);
+      color: var(--text-muted);
+      padding: 7px 14px;
+      border-radius: 99px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .cat-pill:hover { border-color: var(--gold); color: var(--text); }
+    .cat-pill.active {
+      background: var(--gold);
+      color: #141005;
+      border-color: var(--gold);
+      font-weight: 600;
+    }
+
+    /* Search & Controls */
+    .controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 220px;
+    }
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-dim);
+      pointer-events: none;
+      font-size: 0.9rem;
+    }
+    .input {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--gold-border);
+      color: var(--text);
+      padding: 11px 36px 11px 38px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.14);
+    }
+    .clear-input {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 1rem;
+      display: none;
+      padding: 4px;
+    }
+    .clear-input.visible { display: block; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 16px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: all var(--transition);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #171206;
+      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.25);
+    }
+    .btn-primary:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .btn-ghost {
+      background: rgba(212, 175, 55, 0.04);
+      color: var(--gold-soft);
+      border: 1px solid var(--gold-border-strong);
+    }
+    .btn-ghost:hover { background: var(--gold-dim); color: var(--gold-light); }
+    .btn-ghost:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    .btn-sm { padding: 9px 14px; font-size: 0.83rem; }
+
+    /* Cards Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: linear-gradient(180deg, var(--bg-card), #121216);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+      overflow: hidden;
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold-border-strong);
+      background: var(--bg-card-hover);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(212, 175, 55, 0.12);
+    }
+    .card-wm {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      width: 44px;
+      height: 44px;
+      opacity: 0.06;
+      pointer-events: none;
+      object-fit: contain;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      width: fit-content;
+      background: var(--gold-dim);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      color: var(--gold-light);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+    .card h3 {
+      font-size: 1.06rem;
+      font-weight: 600;
+      color: var(--gold-soft);
+      line-height: 1.48;
+    }
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      flex: 1;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .card-actions { display: flex; gap: 8px; margin-top: 6px; }
+    .card-actions .btn { flex: 1; }
+
+    /* Skeleton Loader */
+    .skeleton-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(212, 175, 55, 0.14);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .skel {
+      background: linear-gradient(90deg, #1d1d24 25%, #282832 50%, #1d1d24 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite;
+      border-radius: 6px;
+    }
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+    .skel-badge { width: 80px; height: 22px; }
+    .skel-title { width: 85%; height: 24px; }
+    .skel-text { width: 100%; height: 54px; }
+    .skel-btn { width: 100%; height: 36px; margin-top: 4px; }
+
+    .empty-state {
+      text-align: center;
+      padding: 52px 24px;
+      background: var(--bg-card);
+      border: 1px dashed var(--gold-border-strong);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+    .empty-state.hidden { display: none; }
+
+    /* Calendar */
+    .cal-hero {
+      background: linear-gradient(145deg, rgba(212, 175, 55, 0.13), var(--bg-card));
+      border: 1px solid var(--gold-border-strong);
+      border-radius: 20px;
+      padding: 28px 24px;
+      margin-bottom: 28px;
+      text-align: center;
+    }
+    .cal-date-mm { font-size: 1.45rem; font-weight: 700; color: var(--gold-light); margin-bottom: 4px; }
+    .cal-date-my { color: var(--text-muted); font-size: 0.98rem; margin-bottom: 22px; }
+    .cal-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; }
+    .stat {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      border-radius: 14px;
+      padding: 16px 12px;
+    }
+    .stat-label {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+    .stat-value { font-size: 1rem; font-weight: 600; color: var(--gold-soft); }
+    .stat.good .stat-value { color: var(--success); }
+    .stat.caution .stat-value { color: var(--warning); }
+    .stat.avoid .stat-value { color: var(--danger); }
+
+    .week-title { font-size: 1.08rem; color: var(--gold-soft); font-weight: 600; margin-bottom: 14px; }
+    .week-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(152px, 1fr)); gap: 12px; }
+    .day-card {
+      background: var(--bg-card);
+      border: 1px solid var(--gold-border);
+      border-radius: 14px;
+      padding: 16px 12px;
+      text-align: center;
+      transition: transform var(--transition), border-color var(--transition);
+    }
+    .day-card:hover { transform: translateY(-3px); border-color: var(--gold-border-strong); }
+    .day-card.today {
+      border-color: var(--gold);
+      background: linear-gradient(180deg, rgba(212, 175, 55, 0.12), var(--bg-card));
+      box-shadow: 0 0 0 1px var(--gold), 0 8px 24px rgba(212, 175, 55, 0.14);
+    }
+    .day-name { color: var(--gold); font-size: 0.82rem; font-weight: 600; }
+    .day-date { color: var(--text); font-size: 0.98rem; font-weight: 600; margin: 4px 0 8px; }
+    .day-label { font-size: 0.8rem; font-weight: 600; }
+    .day-label.good { color: var(--success); }
+    .day-label.caution { color: var(--warning); }
+    .day-label.avoid { color: var(--danger); }
+    .day-label.normal { color: var(--text-muted); }
+    .day-hint { font-size: 0.74rem; color: var(--text-dim); margin-top: 6px; line-height: 1.4; }
+    .cal-note {
+      margin-top: 24px;
+      padding: 16px 18px;
+      background: rgba(212, 175, 55, 0.06);
+      border-left: 3px solid var(--gold);
+      border-radius: 0 12px 12px 0;
+      color: var(--text-muted);
+      font-size: 0.87rem;
+    }
+
+    /* FAQ Accordion */
+    .faq-list { display: flex; flex-direction: column; gap: 12px; }
+    .faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--gold-border);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: border-color var(--transition);
+    }
+    .faq-item.open { border-color: var(--gold-border-strong); }
+    .faq-q {
+      width: 100%;
+      text-align: left;
+      padding: 17px 20px;
+      background: none;
+      border: none;
+      color: var(--gold-soft);
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    .faq-q:hover { background: rgba(212, 175, 55, 0.04); }
+    .faq-arrow { color: var(--gold); transition: transform 0.25s ease; flex-shrink: 0; }
+    .faq-item.open .faq-arrow { transform: rotate(180deg); }
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.32s ease, padding 0.32s ease;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      line-height: 1.8;
+    }
+    .faq-item.open .faq-a { max-height: 600px; padding: 0 20px 18px; }
+
+    /* External Iframe */
+    #iframe-section { max-width: 100%; padding: 0; }
+    .iframe-bar {
+      background: var(--bg-elevated);
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--gold-border);
+      font-size: 0.86rem;
+      color: var(--gold-soft);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    #siteFrame { width: 100%; height: calc(100vh - var(--header-h) - 50px); border: none; background: #fff; }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(0, 0, 0, 0.84);
+      backdrop-filter: blur(8px);
+      padding: 16px;
+      overflow-y: auto;
+    }
+    .modal.active { display: flex; align-items: flex-start; justify-content: center; }
+    .modal-box {
+      background: var(--bg-card);
+      border: 1px solid var(--gold-border-strong);
+      width: 100%;
+      max-width: 720px;
+      margin: 32px auto;
+      padding: 28px 26px;
+      border-radius: 18px;
+      position: relative;
+      box-shadow: var(--shadow);
+      animation: fadeScale 0.22s ease;
+    }
+    .modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-right: 36px;
+    }
+    .font-controls { display: flex; gap: 6px; }
+    .font-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--gold-border);
+      color: var(--gold-soft);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .font-btn:hover { background: var(--gold-dim); }
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--gold-border);
+      color: var(--gold);
+      width: 34px;
+      height: 34px;
+      font-size: 1.3rem;
+      cursor: pointer;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-close:hover { background: var(--gold-dim); }
+    .modal-body {
+      white-space: pre-line;
+      color: var(--text);
+      font-size: 0.98rem;
+      line-height: 1.9;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 3000;
+      background: #1a1812;
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    /* Back to Top */
+    .back-top {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      z-index: 900;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 1px solid var(--gold-border-strong);
+      color: var(--gold);
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow);
+    }
+    .back-top.visible { display: flex; }
+
+    /* Footer */
+    .site-footer {
+      text-align: center;
+      padding: 32px 16px 44px;
+      border-top: 1px solid rgba(212, 175, 55, 0.14);
+      color: var(--text-dim);
+      font-size: 0.84rem;
+    }
+    .site-footer strong { color: var(--gold); font-weight: 600; }
+
+    /* Responsive */
+    @media (max-width: 840px) {
+      .nav-desktop { display: none; }
+      .nav-desktop.open {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        position: absolute;
+        top: var(--header-h);
+        left: 0;
+        right: 0;
+        background: var(--bg-elevated);
+        border-bottom: 1px solid var(--gold-border-strong);
+        padding: 14px 20px;
+        gap: 6px;
+        box-shadow: var(--shadow);
+        z-index: 1001;
+      }
+      .nav-desktop.open .nav-item { width: 100%; text-align: left; }
+      .dropdown-menu { position: static; box-shadow: none; margin-top: 6px; }
+      .nav-toggle { display: flex; }
+      .hero { grid-template-columns: 1fr; text-align: center; justify-items: center; padding: 24px 20px; }
+      .hero-avatar { width: 80px; height: 80px; }
+      .brand-sub { display: none; }
+    }
+    @media (max-width: 520px) {
+      .grid { grid-template-columns: 1fr; }
+      .week-grid { grid-template-columns: repeat(2, 1fr); }
+      .section-title { font-size: 1.22rem; }
+      .cal-date-mm { font-size: 1.22rem; }
+      .modal-box { padding: 22px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#articles" class="brand" id="brandLink">
+        <img src="https://i.ibb.co/XZyB74j0/Picsart-26-11-23-15-11-26-132.png" alt="ဆရာမှော်စက်ရှင်" class="brand-avatar">
+        <div>
+          <div class="brand-name">ဆရာမှော်စက်ရှင်</div>
+          <div class="brand-sub">ပညာဒါန ဂမ္ဘီရစာကြည့်တိုက်</div>
+        </div>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="မီနူးဖွင့်ရန်" aria-expanded="false">☰</button>
+      <ul class="nav-desktop" id="navMenu">
+        <li><button class="nav-item active" data-tab="articles">ယတြာနှင့် အစီအရင်များ</button></li>
+        <li><button class="nav-item" data-tab="pdfs">PDF စာအုပ်စင်</button></li>
+        <li><button class="nav-item" data-tab="calendar">ဂမ္ဘီရပြက္ခဒိန်</button></li>
+        <li><button class="nav-item" data-tab="faq">အမေးအဖြေ</button></li>
+        <li class="dropdown" id="netDropdown">
+          <button class="nav-item" id="networkBtn" type="button">အခြားဆိုက်များ ▾</button>
+          <div class="dropdown-menu" id="externalMenu"></div>
+        </li>
+      </ul>
+    </div>
+  </header>
+  <div class="nav-backdrop" id="navBackdrop"></div>
+
+  <main class="main">
+    <!-- Articles Section -->
+    <section id="articles" class="section active">
+      <div class="hero">
+        <img src="https://i.ibb.co/XZyB74j0/Picsart-26-11-23-15-11-26-132.png" alt="ဆရာမှော်စက်ရှင်" class="hero-avatar">
+        <div>
+          <h1>✦ ဆရာမှော်စက်ရှင်၏ ပညာဒါန</h1>
+          <p>မြန်မာ့ဂမ္ဘီရပညာရပ်များ၊ ယတြာအစီအမံများ၊ အင်းအိုင်နှင့် လက်ဖွဲ့ဆိုင်ရာ ဗဟုသုတများကို တစ်နေရာတည်းတွင် စုစည်းမျှဝေထားပါသည်။ ပညာဒါန ရည်ရွယ်ချက်ဖြင့်သာ တင်ပြထားခြင်း ဖြစ်ပါသည်။</p>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">ယတြာ၊ အစီအရင်နှင့် ပညာဒါန စာမူများ</h2>
+          <p class="section-desc">Google Sheet မှ တိုက်ရိုက် ချိတ်ဆက်ဖော်ပြထားသော စာမူများ</p>
+        </div>
+        <span class="count-pill" id="articleCount">စာမူများ စစ်ဆေးနေသည်...</span>
+      </div>
+
+      <div class="cat-pills" id="categoryPills">
+        <button class="cat-pill active" data-cat="all">ကဏ္ဍအားလုံး</button>
+        <button class="cat-pill" data-cat="လာဘ်လာဘ">လာဘ်လာဘ / စီးပွားရေး</button>
+        <button class="cat-pill" data-cat="ပီယ">ပီယ / လူချစ်လူခင်</button>
+        <button class="cat-pill" data-cat="အကာအကွယ်">အန္တရာယ်ကင်း / အကာအကွယ်</button>
+      </div>
+
+      <div class="controls">
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="articleSearch" class="input" placeholder="ယတြာ သို့မဟုတ် အစီအရင် အမည် ရိုက်ရှာပါ...">
+          <button class="clear-input" id="clearArticleSearch" aria-label="ရှင်းလင်းရန်">✕</button>
+        </div>
+        <button class="btn btn-ghost btn-sm" id="refreshArticlesBtn">↻ ပြန်စစ်မည်</button>
+      </div>
+
+      <div id="articlesStatus" class="empty-state hidden"></div>
+      <div class="grid" id="articlesGrid"></div>
+    </section>
+
+    <!-- PDFs Section -->
+    <section id="pdfs" class="section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">ပညာဒါန PDF စာအုပ်စင်</h2>
+          <p class="section-desc">ဒေါင်းလုဒ်နှင့် အွန်လိုင်းဖတ်ရှုနိုင်သော ဂမ္ဘီရကျမ်းစာအုပ်များ</p>
+        </div>
+        <span class="count-pill" id="pdfCount">စာအုပ်များ စစ်ဆေးနေသည်...</span>
+      </div>
+
+      <div class="controls">
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="pdfSearch" class="input" placeholder="စာအုပ်အမည် ရိုက်ရှာပါ...">
+          <button class="clear-input" id="clearPdfSearch" aria-label="ရှင်းလင်းရန်">✕</button>
+        </div>
+        <button class="btn btn-ghost btn-sm" id="refreshPdfsBtn">↻ ပြန်စစ်မည်</button>
+      </div>
+
+      <div id="pdfsStatus" class="empty-state hidden"></div>
+      <div class="grid" id="pdfsGrid"></div>
+    </section>
+
+    <!-- Calendar Section -->
+    <section id="calendar" class="section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">နေ့စဉ် ဂမ္ဘီရပြက္ခဒိန်</h2>
+          <p class="section-desc">မြန်မာပြက္ခဒိန် + ရက်ရာဇာ / ပြဿဒါး / နဂါးခေါင်း တွက်ချက်မှု</p>
+        </div>
+      </div>
+      <div class="cal-hero" id="calendarToday"></div>
+      <h3 class="week-title">ဤအပတ်၏ ရက်ကောင်း / ရက်မြတ်</h3>
+      <div class="week-grid" id="weekGrid"></div>
+      <div class="cal-note">
+        <strong style="color:var(--gold)">မှတ်ချက် —</strong>
+        မြန်မာ့ရိုးရာ ပြက္ခဒိန် algorithm နှင့် ရက်ရာဇာ / ပြဿဒါး ပေါင်းစပ်တွက်ချက်မှုဖြင့် ဖော်ပြထားပါသည်။
+        <span style="color:var(--success)">ရက်ရာဇာ</span> = ကိစ္စကောင်းများအတွက် သင့်တော်၊
+        <span style="color:var(--danger)">ပြဿဒါး</span> = ရှောင်သင့်သောနေ့။
+        အရေးကြီးသော အစီအမံများ မပြုလုပ်မီ ဆရာနှင့် တိုင်ပင်ရန် အကြံပြုအပ်ပါသည်။
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">အမေးအဖြေနှင့် စည်းကမ်းချက်များ</h2>
+          <p class="section-desc">ယတြာနှင့် ပညာဒါနဆိုင်ရာ မကြာခဏမေးလေ့ရှိသော မေးခွန်းများ</p>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="faqSearch" class="input" placeholder="မေးခွန်း သို့မဟုတ် အကြောင်းအရာ ရိုက်ရှာပါ...">
+        </div>
+      </div>
+      <div class="faq-list" id="faqList"></div>
+    </section>
+
+    <!-- External Site Iframe -->
+    <section id="iframe-section" class="section">
+      <div class="iframe-bar">
+        <span id="currentSiteTitle">လက်ရှိကြည့်ရှုနေသော ဆိုက်</span>
+        <a id="openExternalTab" href="#" target="_blank" rel="noopener noreferrer" style="color:var(--gold);text-decoration:none;font-weight:600">Tab အသစ်ဖြင့် ဖွင့်ရန် ↗</a>
+      </div>
+      <iframe id="siteFrame" src="" title="External Site" loading="lazy"></iframe>
+    </section>
+  </main>
+
+  <!-- Article Reader Modal -->
+  <div id="articleModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <button class="modal-close" id="closeModalBtn" aria-label="ပိတ်ရန်">✕</button>
+      <div class="modal-top">
+        <span id="modalBadge" class="badge"></span>
+        <div class="font-controls">
+          <button class="font-btn" id="fontDecBtn" title="စာလုံးသေးရန်">A-</button>
+          <button class="font-btn" id="fontIncBtn" title="စာလုံးကြီးရန်">A+</button>
+        </div>
+      </div>
+      <h3 id="modalTitle" style="color:var(--gold-light);margin:12px 0 4px;font-size:1.25rem;line-height:1.45"></h3>
+      <div id="modalBody" class="modal-body"></div>
+      <div style="margin-top:24px;display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn btn-primary" id="copyModalBtn">📋 စာသားကူးယူမည်</button>
+        <button class="btn btn-ghost" id="shareModalBtn">↗ မျှဝေမည်</button>
+        <button class="btn btn-ghost" id="closeModalFooterBtn">ပိတ်ရန်</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast & Back to Top -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <button id="backTop" class="back-top" aria-label="အပေါ်သို့ပြန်တက်ရန်">↑</button>
+
+  <footer class="site-footer">
+    <p><strong>✦ ပညာဒါန ရည်ရွယ်ချက်ဖြင့် တည်ဆောက်ထားသည် ✦</strong></p>
+    <p style="margin-top:6px">ဆရာမှော်စက်ရှင် © <span id="year"></span> · ဂမ္ဘီရပညာရပ်များ မျှဝေခြင်း</p>
+  </footer>
+
+  <script>
+  'use strict';
+
+  const CONFIG = {
+    SHEET_ID: "1av-gCPuL-JxDeiWyMy65khum-Wu6UMlZ5UApld35e1k",
+    WATERMARK_URL: "https://i.ibb.co/xtLVT7HQ/Picsart-26-11-11-02-06-11-535.png",
+    CACHE_KEY_ARTICLES: "hms_articles_cache_v1",
+    CACHE_KEY_PDFS: "hms_pdfs_cache_v1"
+  };
+
+  const externalWebsites = [
+    { name: "၁။ ဗေဒင်နှင့် နက္ခတ်တွက်ချက်မှု ဆိုက်", url: "https://example.com" },
+    { name: "၂။ မြန်မာ့အင်းပညာ လေ့လာရေး ဆိုက်", url: "https://example.org" },
+    { name: "၃။ ဂါထာမန္တန် ပေါင်းချုပ် ဆိုက်", url: "https://wikipedia.org" }
+  ];
+
+  const faqData = [
+    { q: "ယတြာပြုလုပ်ရာတွင် အဓိက ဆောင်ရန်များ ဘာတွေလဲ။", a: "ယတြာပြုလုပ်ရာတွင် စိတ်သန့်ရှင်းစွာ၊ ယုံကြည်မှုအပြည့်ဖြင့် ပြုလုပ်ရပါမည်။ ရက်ကောင်းရက်မြတ်ကို ရွေးချယ်ပြီး၊ လိုအပ်သော ပစ္စည်းများကို သန့်ရှင်းစွာ ပြင်ဆင်ထားရပါမည်။ မေတ္တာစိတ်ဖြင့် ပြုလုပ်မှသာ အောင်မြင်မှု ရရှိနိုင်ပါသည်။" },
+    { q: "ယတြာပြုလုပ်ရာတွင် ရှောင်ရန်များ ဘာတွေရှိသလဲ။", a: "ညစ်ပတ်သော စိတ်၊ မနာလိုမှု၊ ဒေါသနှင့် ပြုလုပ်ခြင်းကို ရှောင်ရပါမည်။ အရက်သေစာ သောက်စားနေချိန်၊ မိန်းမဓမ္မတာရှိချိန်နှင့် ညအချိန် မသင့်လျော်သော အချိန်များတွင် ပြုလုပ်ခြင်းကို ရှောင်ကြဉ်သင့်ပါသည်။" },
+    { q: "ပီယ (လူချစ်လူခင်) အဆောင်ကို ဘယ်လို သုံးရမလဲ။", a: "ပီယအဆောင်ကို ကိုယ်နှင့်မကွာ ဆောင်ထားရပါမည်။ အထူးသဖြင့် လူအများနှင့် ဆက်ဆံရသော အလုပ်၊ စီးပွားရေးလုပ်ငန်းများတွင် ဆောင်ထားပါက ပိုမိုအကျိုးရှိပါသည်။ နေ့စဉ် မေတ္တာပို့သမှုနှင့် တွဲဖက်အသုံးပြုရန် အကြံပြုပါသည်။" },
+    { q: "လာဘ်လာဘ အင်းပဝါ ပြုလုပ်ပြီးနောက် ဘာတွေ ဆက်လုပ်သင့်သလဲ။", a: "လာဘ်လာဘ အင်းပဝါ ပြုလုပ်ပြီးနောက် မိမိ၏ အလုပ်ကို ကြိုးစားလုပ်ဆောင်ရန် အရေးကြီးပါသည်။ ယတြာသည် အထောက်အကူသာ ဖြစ်ပြီး၊ ကိုယ်တိုင် ကြိုးစားမှုမရှိဘဲ ရလဒ်မရနိုင်ပါ။ နေ့စဉ် မေတ္တာနှင့် သစ္စာရှိစွာ အလုပ်လုပ်ခြင်းသည် အဓိက ဖြစ်ပါသည်။" },
+    { q: "အန္တရာယ်ကင်း အကာအကွယ် အဆောင်ကို ဘယ်သူတွေ ဆောင်သင့်သလဲ။", a: "ခရီးသွားသူများ၊ ညအချိန် အလုပ်လုပ်သူများ၊ အန္တရာယ်ရှိနိုင်သော ပတ်ဝန်းကျင်တွင် နေထိုင်သူများနှင့် စိတ်ပူပန်မှုများသူများ ဆောင်သင့်ပါသည်။ မိသားစုအတွက်လည်း ဆောင်ပေးနိုင်ပါသည်။" },
+    { q: "ဂါထာမန္တန် ရွတ်ဖတ်ရာတွင် အရေးကြီးသော အချက်များ။", a: "ဂါထာမန္တန်ကို စိတ်တည်ငြိမ်စွာ၊ အသံရှင်းလင်းစွာ ရွတ်ဖတ်ရပါမည်။ အဓိပ္ပာယ်ကို နားလည်ပြီး ရွတ်ဖတ်ခြင်းက ပိုမိုအကျိုးရှိပါသည်။ နေ့စဉ် တစ်ကြိမ်စီ ပုံမှန်ရွတ်ဖတ်ခြင်းသည် အကောင်းဆုံး ဖြစ်ပါသည်။" },
+    { q: "ဤ Website ရှိ စာမူများနှင့် PDF များကို ဘယ်လို အသုံးပြုရမလဲ။", a: "ဤ Website ရှိ အကြောင်းအရာအားလုံးသည် ပညာဒါန ရည်ရွယ်ချက်ဖြင့်သာ တင်ပြထားခြင်း ဖြစ်ပါသည်။ ကိုယ်တိုင် လေ့လာရန်နှင့် ဗဟုသုတ တိုးပွားရန် အတွက်သာ အသုံးပြုပါ။ အရေးကြီးသော အစီအမံများ မပြုလုပ်မီ ဆရာနှင့် တိုက်ရိုက် တိုင်ပင်ဆွေးနွေးရန် အကြံပြုအပ်ပါသည်။" },
+    { q: "ဆရာမှော်စက်ရှင်ထံ ဘယ်လို ဆက်သွယ်ရမလဲ။", a: "ဆရာမှော်စက်ရှင်၏ တရားဝင် Facebook စာမျက်နှာနှင့် TikTok တွင် နောက်ဆုံးရ အချက်အလက်များနှင့် ဆက်သွယ်ရန် လိပ်စာများကို ကြည့်ရှုနိုင်ပါသည်။ Website မှတစ်ဆင့် တိုက်ရိုက် မှာယူမှု မရှိသေးပါ။" }
+  ];
+
+  const state = {
+    articles: [],
+    filteredArticles: [],
+    pdfs: [],
+    selectedCat: "all",
+    modalFontSize: 0.98
+  };
+
+  /* Utilities */
+  function escapeHtml(str) {
+    if (!str) return "";
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function debounce(fn, delay = 250) {
+    let timer;
+    return (...args) => {
+      clearTimeout(timer);
+      timer = setTimeout(() => fn(...args), delay);
+    };
+  }
+
+  let toastTimer;
+  function showToast(msg) {
+    const toast = document.getElementById("toast");
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+  }
+
+  function renderSkeletons(containerId, count = 6) {
+    const grid = document.getElementById(containerId);
+    grid.innerHTML = Array.from({ length: count }).map(() => `
+      <div class="skeleton-card" aria-hidden="true">
+        <div class="skel skel-badge"></div>
+        <div class="skel skel-title"></div>
+        <div class="skel skel-text"></div>
+        <div class="skel skel-btn"></div>
+      </div>
+    `).join("");
+  }
+
+  function convertGoogleDriveLink(url) {
+    if (!url || typeof url !== "string") return { preview: "#", download: "#" };
+    const match = url.match(/\/d\/([a-zA-Z0-9_-]+)/) || url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+    if (match && match[1]) {
+      const id = match[1];
+      return {
+        preview: `https://drive.google.com/file/d/${id}/preview`,
+        download: `https://drive.google.com/uc?export=download&id=${id}`
+      };
+    }
+    return { preview: url, download: url };
+  }
+
+  /* Data Fetching with LocalStorage Cache */
+  async function fetchSheetData(sheetName) {
+    const url = `https://docs.google.com/spreadsheets/d/${CONFIG.SHEET_ID}/gviz/tq?tqx=out:json&headers=1&sheet=${encodeURIComponent(sheetName)}&t=${Date.now()}`;
+    const res = await fetch(url);
+    if (!res.ok) throw new Error("Sheet fetch failed");
+    const text = await res.text();
+    const jsonText = text.substring(text.indexOf("{"), text.lastIndexOf("}") + 1);
+    const json = JSON.parse(jsonText);
+    if (!json.table || !json.table.cols) return [];
+    const cols = json.table.cols.map(c => (c.label ? String(c.label).trim() : ""));
+    return (json.table.rows || []).map(r => {
+      const obj = {};
+      (r.c || []).forEach((cell, i) => {
+        if (cols[i]) obj[cols[i]] = (cell && cell.v != null) ? String(cell.v) : "";
+      });
+      return obj;
+    });
+  }
+
+  async function initWebsite(forceRefresh = false) {
+    // Load cached data first for instant UI
+    if (!forceRefresh) {
+      try {
+        const cachedArt = JSON.parse(localStorage.getItem(CONFIG.CACHE_KEY_ARTICLES) || "null");
+        const cachedPdf = JSON.parse(localStorage.getItem(CONFIG.CACHE_KEY_PDFS) || "null");
+        if (cachedArt) { state.articles = cachedArt; renderArticles(); }
+        else renderSkeletons("articlesGrid", 6);
+
+        if (cachedPdf) { state.pdfs = cachedPdf; renderPdfs(); }
+        else renderSkeletons("pdfsGrid", 3);
+      } catch (_) {
+        renderSkeletons("articlesGrid", 6);
+        renderSkeletons("pdfsGrid", 3);
+      }
+    } else {
+      renderSkeletons("articlesGrid", 6);
+      renderSkeletons("pdfsGrid", 3);
+    }
+
+    // Fetch fresh data
+    try {
+      const freshArticles = await fetchSheetData("articles");
+      state.articles = freshArticles;
+      localStorage.setItem(CONFIG.CACHE_KEY_ARTICLES, JSON.stringify(freshArticles));
+      renderArticles();
+    } catch (e) {
+      console.error(e);
+      if (state.articles.length === 0) {
+        document.getElementById("articlesGrid").innerHTML = "";
+        const s = document.getElementById("articlesStatus");
+        s.classList.remove("hidden");
+        s.textContent = "Google Sheet ချိတ်ဆက်မှု အဆင်မပြေပါ။ Sheet ကို \"Anyone with the link\" ဖွင့်ထားရန် လိုအပ်ပါသည်။";
+        document.getElementById("articleCount").textContent = "ချိတ်ဆက်မှု မအောင်မြင်ပါ";
+      }
+    }
+
+    try {
+      const freshPdfs = await fetchSheetData("pdfs");
+      state.pdfs = freshPdfs;
+      localStorage.setItem(CONFIG.CACHE_KEY_PDFS, JSON.stringify(freshPdfs));
+      renderPdfs();
+    } catch (e) {
+      console.error(e);
+      if (state.pdfs.length === 0) {
+        document.getElementById("pdfsGrid").innerHTML = "";
+        const s = document.getElementById("pdfsStatus");
+        s.classList.remove("hidden");
+        s.textContent = "စာအုပ်စာရင်း ရယူ၍ မရပါ။";
+        document.getElementById("pdfCount").textContent = "ချိတ်ဆက်မှု မအောင်မြင်ပါ";
+      }
+    }
+  }
+
+  async function refreshSheetData(btn) {
+    const original = btn.innerHTML;
+    btn.innerHTML = "↻ ရယူနေသည်...";
+    btn.disabled = true;
+    await initWebsite(true);
+    btn.innerHTML = "✓ အသစ်ဖြစ်ပါပြီ";
+    showToast("နောက်ဆုံးရ အချက်အလက်များ အသစ်ဖြစ်ပါပြီ");
+    setTimeout(() => { btn.innerHTML = original; btn.disabled = false; }, 1400);
+  }
+
+  /* Navigation */
+  function closeMobileMenu() {
+    document.getElementById("navMenu").classList.remove("open");
+    document.getElementById("navBackdrop").classList.remove("open");
+    document.getElementById("navToggle").setAttribute("aria-expanded", "false");
+  }
+
+  function switchTab(id, btn) {
+    document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+    document.querySelectorAll(".nav-item").forEach(b => b.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+    if (btn) btn.classList.add("active");
+    else {
+      const match = document.querySelector(`.nav-item[data-tab="${id}"]`);
+      if (match) match.classList.add("active");
+    }
+    closeMobileMenu();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (id === "calendar") renderCalendar();
+    if (id === "faq") renderFaq();
+  }
+
+  /* Rendering Articles */
+  function renderArticles() {
+    const searchInput = document.getElementById("articleSearch");
+    const search = (searchInput.value || "").toLowerCase().trim();
+    document.getElementById("clearArticleSearch").classList.toggle("visible", search.length > 0);
+
+    const grid = document.getElementById("articlesGrid");
+    const status = document.getElementById("articlesStatus");
+    const countEl = document.getElementById("articleCount");
+
+    state.filteredArticles = state.articles.filter(item => {
+      if (!item.title) return false;
+      const matchText =
+        item.title.toLowerCase().includes(search) ||
+        (item.summary && item.summary.toLowerCase().includes(search)) ||
+        (item.content && item.content.toLowerCase().includes(search));
+      const matchCat = state.selectedCat === "all" || (item.category && item.category.includes(state.selectedCat));
+      return matchText && matchCat;
+    });
+
+    countEl.textContent = `စုစုပေါင်း ${myNum(state.filteredArticles.length)} ခု`;
+
+    if (state.filteredArticles.length === 0) {
+      grid.innerHTML = "";
+      status.classList.remove("hidden");
+      status.textContent = state.articles.length === 0
+        ? "လောလောဆယ် ပြသရန် စာမူမရှိသေးပါ။ Google Sheet ၏ \"articles\" tab ထဲတွင် ဒေတာထည့်သွင်းပါ။"
+        : "ရှာဖွေမှုနှင့် ကိုက်ညီသော စာမူ မတွေ့ပါ။";
+      return;
+    }
+
+    status.classList.add("hidden");
+    grid.innerHTML = state.filteredArticles.map((item, filteredIdx) => `
+      <article class="card">
+        <span class="badge">✦ ${escapeHtml(item.category || "ပညာဒါန")}</span>
+        <h3>${escapeHtml(item.title)}</h3>
+        <p>${escapeHtml(item.summary || item.content || "")}</p>
+        <div class="card-actions">
+          <button class="btn btn-primary btn-sm" data-read-idx="${filteredIdx}">အပြည့်အစုံ ဖတ်ရန်</button>
+        </div>
+        <img src="${CONFIG.WATERMARK_URL}" alt="" class="card-wm" loading="lazy">
+      </article>
+    `).join("");
+  }
+
+  /* Rendering PDFs */
+  function renderPdfs() {
+    const searchInput = document.getElementById("pdfSearch");
+    const search = (searchInput.value || "").toLowerCase().trim();
+    document.getElementById("clearPdfSearch").classList.toggle("visible", search.length > 0);
+
+    const grid = document.getElementById("pdfsGrid");
+    const status = document.getElementById("pdfsStatus");
+    const countEl = document.getElementById("pdfCount");
+
+    const filtered = state.pdfs.filter(b =>
+      b.title && (b.title.toLowerCase().includes(search) || (b.description && b.description.toLowerCase().includes(search)))
+    );
+
+    countEl.textContent = `စာအုပ် ${myNum(filtered.length)} အုပ်`;
+
+    if (filtered.length === 0) {
+      grid.innerHTML = "";
+      status.classList.remove("hidden");
+      status.textContent = state.pdfs.length === 0
+        ? "လောလောဆယ် ပြသရန် PDF စာအုပ်မရှိသေးပါ။ Google Sheet ၏ \"pdfs\" tab ထဲတွင် ဒေတာထည့်သွင်းပါ။"
+        : "ရှာဖွေမှုနှင့် ကိုက်ညီသော စာအုပ် မတွေ့ပါ။";
+      return;
+    }
+
+    status.classList.add("hidden");
+    grid.innerHTML = filtered.map(book => {
+      const links = convertGoogleDriveLink(book.driveUrl || book.url || "");
+      const meta = [book.size, book.pages].filter(Boolean).join(" • ") || "E-Book";
+      return `
+        <article class="card">
+          <span class="badge">PDF · ${escapeHtml(meta)}</span>
+          <h3>${escapeHtml(book.title)}</h3>
+          <p>${escapeHtml(book.description || "")}</p>
+          <div class="card-actions">
+            <a href="${links.preview}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">ဖတ်ရန်</a>
+            <a href="${links.download}" class="btn btn-primary btn-sm">ဒေါင်းမည်</a>
+          </div>
+          <img src="${CONFIG.WATERMARK_URL}" alt="" class="card-wm" loading="lazy">
+        </article>
+      `;
+    }).join("");
+  }
+
+  /* FAQ */
+  function renderFaq() {
+    const search = (document.getElementById("faqSearch").value || "").toLowerCase().trim();
+    const list = document.getElementById("faqList");
+    const filtered = faqData.filter(i => i.q.toLowerCase().includes(search) || i.a.toLowerCase().includes(search));
+
+    if (filtered.length === 0) {
+      list.innerHTML = `<div class="empty-state">ရှာဖွေမှုနှင့် ကိုက်ညီသော မေးခွန်း မတွေ့ပါ။</div>`;
+      return;
+    }
+
+    list.innerHTML = filtered.map(item => `
+      <div class="faq-item">
+        <button class="faq-q" type="button">
+          <span>${escapeHtml(item.q)}</span>
+          <span class="faq-arrow">▾</span>
+        </button>
+        <div class="faq-a">${escapeHtml(item.a)}</div>
+      </div>
+    `).join("");
+  }
+
+  /* Myanmar Calendar Engine */
+  const MM_MONTHS_CAL = {
+    0: 'ပထမဝါဆို', 1: 'တန်ခူး', 2: 'ကဆုန်', 3: 'နယုန်', 4: 'ဝါဆို', 5: 'ဝါခေါင်',
+    6: 'တော်သလင်း', 7: 'သီတင်းကျွတ်', 8: 'တန်ဆောင်မုန်း', 9: 'နတ်တော်', 10: 'ပြာသို',
+    11: 'တပို့တွဲ', 12: 'တပေါင်း', 13: 'နှောင်းတန်ခူး', 14: 'နှောင်းကဆုန်'
+  };
+  const WEEKDAYS_MM = ['တနင်္ဂနွေ', 'တနင်္လာ', 'အင်္ဂါ', 'ဗုဒ္ဓဟူး', 'ကြာသပတေး', 'သောကြာ', 'စနေ'];
+  const MY_DIGITS = ['၀', '၁', '၂', '၃', '၄', '၅', '၆', '၇', '၈', '၉'];
+  function myNum(v) { return String(v).replace(/\d/g, d => MY_DIGITS[d]); }
+
+  function westernToJdn(y, m, d) {
+    const a = Math.floor((14 - m) / 12);
+    y = y + 4800 - a;
+    m = m + 12 * a - 3;
+    return d + Math.floor((153 * m + 2) / 5) + 365 * y + Math.floor(y / 4) - Math.floor(y / 100) + Math.floor(y / 400) - 32045;
+  }
+  function getMyConst(my) {
+    let EI, WO, NM, EW = 0, fme, wte;
+    if (my >= 1312) { EI = 3; WO = -0.5; NM = 8; fme = [[1377, 1]]; wte = [1344, 1345]; }
+    else if (my >= 1217) { EI = 2; WO = -1; NM = 4; fme = [[1234, 1], [1261, -1]]; wte = [1263, 1264]; }
+    else if (my >= 1100) { EI = 1.3; WO = -0.85; NM = -1; fme = [[1120, 1], [1126, -1], [1150, 1], [1172, -1], [1207, 1]]; wte = [1201, 1202]; }
+    else if (my >= 798) { EI = 1.2; WO = -1.1; NM = -1; fme = [[813, -1], [849, -1], [851, -1], [854, -1], [927, -1], [933, -1], [936, -1], [938, -1], [949, -1], [952, -1], [963, -1], [968, -1], [1039, -1]]; wte = []; }
+    else { EI = 1.1; WO = -1.1; NM = -1; fme = [[205, 1], [246, 1], [471, 1], [572, -1], [651, 1], [653, 2], [656, 1], [672, 1], [729, 1], [767, -1]]; wte = []; }
+    const ex = fme.find(x => x[0] === my);
+    if (ex) WO += ex[1];
+    if (wte.includes(my)) EW = 1;
+    return { EI, WO, NM, EW };
+  }
+  function calWatat(my) {
+    const SY = 1577917828 / 4320000, LM = 1577917828 / 53433336, MO = 1954168.050623, c = getMyConst(my);
+    const TA = (SY / 12 - LM) * (12 - c.NM);
+    let ed = (SY * (my + 3739)) % LM;
+    if (ed < TA) ed += LM;
+    const fm = Math.round(SY * my + MO - ed + 4.5 * LM + c.WO);
+    let watat = 0;
+    if (c.EI >= 2) { const TW = LM - (SY / 12 - LM) * c.NM; if (ed >= TW) watat = 1; }
+    else { watat = (my * 7 + 2) % 19; if (watat < 0) watat += 19; watat = Math.floor(watat / 12); }
+    watat ^= c.EW;
+    return { fm, watat };
+  }
+  function calMy(my) {
+    let yd = 0, y1;
+    const y2 = calWatat(my);
+    let myt = y2.watat;
+    do { yd++; y1 = calWatat(my - yd); } while (y1.watat === 0 && yd < 3);
+    let fm, nd;
+    if (myt) { nd = (y2.fm - y1.fm) % 354; myt = Math.floor(nd / 31) + 1; fm = y2.fm; }
+    else fm = y1.fm + 354 * yd;
+    return { myt, tg1: y1.fm + 354 * yd - 102, fm };
+  }
+  function jdnToMyanmar(jdn) {
+    jdn = Math.round(jdn);
+    const SY = 1577917828 / 4320000, MO = 1954168.050623;
+    let my = Math.floor((jdn - 0.5 - MO) / SY), yo = calMy(my), dd = jdn - yo.tg1 + 1;
+    const b = Math.floor(yo.myt / 2), c = Math.floor(1 / (yo.myt + 1)), myl = 354 + (1 - c) * 30 + b, mmt = Math.floor((dd - 1) / myl);
+    dd -= mmt * myl;
+    const a = Math.floor((dd + 423) / 512);
+    let mm = Math.floor((dd - b * a + c * a * 30 + 29.26) / 29.544), e = Math.floor((mm + 12) / 16), f = Math.floor((mm + 11) / 16);
+    const md = dd - Math.floor(29.544 * mm - 29.26) - b * e + c * f * 30;
+    mm += f * 3 - e * 4 + 12 * mmt;
+    return { myt: yo.myt, my, mm, md };
+  }
+  function monthLength(mm, myt) { let v = 30 - mm % 2; if (mm === 3) v += Math.floor(myt / 2); return v; }
+  function moonPhase(mm, md, myt) { const ml = monthLength(mm, myt); return Math.floor((md + 1) / 16) + Math.floor(md / 16) + Math.floor(md / ml); }
+  function fortnightDay(md) { return md - 15 * Math.floor(md / 16); }
+  function mmDateInfo(y, m, d) {
+    const o = jdnToMyanmar(westernToJdn(y, m, d));
+    return { ...o, mp: moonPhase(o.mm, o.md, o.myt), mf: fortnightDay(o.md) };
+  }
+  function phaseName(mp) { return ['လဆန်း', 'လပြည့်', 'လဆုတ်', 'လကွယ်'][mp]; }
+  function formatMyanmarDate(info) {
+    const p = phaseName(info.mp);
+    const ds = (info.mp === 1 || info.mp === 3) ? '' : ` ${myNum(info.mf)} ရက်`;
+    return `${myNum(info.my)} ခုနှစ်၊ ${MM_MONTHS_CAL[info.mm]}${p}${ds}`;
+  }
+
+  const NAGA_HEAD = ['အရှေ့', 'အနောက်', 'မြောက်', 'တောင်', 'အရှေ့', 'အနောက်', 'မြောက်'];
+  function getDayStatus(weekday, lunarDay, mPhase) {
+    const isWaxing = mPhase === 0 || mPhase === 1;
+    const isWaning = mPhase === 2 || mPhase === 3;
+    const pyathadaCombos = [
+      [0, 8, 'wane'], [0, 9, 'wane'], [1, 9, 'wax'], [1, 10, 'wax'],
+      [2, 7, 'wane'], [2, 11, 'wax'], [3, 5, 'wane'], [3, 12, 'wax'],
+      [4, 6, 'wane'], [4, 8, 'wax'], [5, 4, 'wane'], [5, 13, 'wax'],
+      [6, 3, 'wane'], [6, 14, 'wax']
+    ];
+    let isPyathada = false;
+    for (const [wd, ld, pt] of pyathadaCombos) {
+      if (wd === weekday && ld === lunarDay) {
+        if ((pt === 'wax' && isWaxing) || (pt === 'wane' && isWaning)) { isPyathada = true; break; }
+      }
+    }
+    const yetrazaCombos = [
+      [0, 1], [0, 6], [0, 11], [1, 2], [1, 7], [1, 12], [2, 3], [2, 8], [2, 13],
+      [3, 4], [3, 9], [3, 14], [4, 5], [4, 10], [4, 15], [5, 1], [5, 6], [5, 11], [6, 2], [6, 7], [6, 12]
+    ];
+    let isYetraza = false;
+    if (!isPyathada) {
+      for (const [wd, ld] of yetrazaCombos) {
+        if (wd === weekday && ld === lunarDay) { isYetraza = true; break; }
+      }
+    }
+    if (mPhase === 1) return { type: 'good', label: 'လပြည့်နေ့', yatra: 'ဒါန / ကုသိုလ်ပြုရန် အထူးသင့်တော်', pyathada: 'ပြဿဒါး မဟုတ်' };
+    if (mPhase === 3) return { type: 'caution', label: 'လကွယ်နေ့', yatra: 'အရေးကြီးအစီအမံ ရှောင်သင့်', pyathada: 'လကွယ်' };
+    if (isPyathada) return { type: 'avoid', label: 'ပြဿဒါး', yatra: 'ယတြာ / အရေးကြီးအစီအမံ ရှောင်ရန်', pyathada: 'ပြဿဒါး ဖြစ်' };
+    if (isYetraza) return { type: 'good', label: 'ရက်ရာဇာ', yatra: 'အထွေထွေ ကိစ္စကောင်း / ယတြာ အတွက် သင့်တော်', pyathada: 'ပြဿဒါး မဟုတ်' };
+    return { type: 'normal', label: 'ပုံမှန်နေ့', yatra: 'နေ့ရက်နှင့် နက္ခတ် ထပ်မံစစ်ဆေးရန်', pyathada: 'ပြဿဒါး မဟုတ်' };
+  }
+
+  function renderCalendar() {
+    const today = new Date();
+    const y = today.getFullYear(), m = today.getMonth() + 1, d = today.getDate();
+    const wd = today.getDay();
+    const md = mmDateInfo(y, m, d);
+    const status = getDayStatus(wd, md.mf, md.mp);
+    const naga = NAGA_HEAD[wd];
+    const gMonths = ['ဇန်နဝါရီ', 'ဖေဖော်ဝါရီ', 'မတ်', 'ဧပြီ', 'မေ', 'ဇွန်', 'ဇူလိုင်', 'ဩဂုတ်', 'စက်တင်ဘာ', 'အောက်တိုဘာ', 'နိုဝင်ဘာ', 'ဒီဇင်ဘာ'];
+
+    document.getElementById("calendarToday").innerHTML = `
+      <div class="cal-date-mm">${WEEKDAYS_MM[wd]}နေ့၊ ${myNum(d)} ${gMonths[m - 1]} ${myNum(y)}</div>
+      <div class="cal-date-my">${formatMyanmarDate(md)}</div>
+      <div class="cal-stats">
+        <div class="stat ${status.type !== 'normal' ? status.type : ''}">
+          <div class="stat-label">ယနေ့ အခြေအနေ</div>
+          <div class="stat-value">${status.label}</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">နဂါးခေါင်းလှည့်ရာ</div>
+          <div class="stat-value">${naga}အရပ်</div>
+        </div>
+        <div class="stat ${status.pyathada.includes('ဖြစ်') || status.pyathada.includes('လကွယ်') ? 'caution' : 'good'}">
+          <div class="stat-label">ပြဿဒါး စစ်ဆေးချက်</div>
+          <div class="stat-value">${status.pyathada}</div>
+        </div>
+        <div class="stat ${status.type === 'good' ? 'good' : status.type === 'avoid' ? 'avoid' : ''}">
+          <div class="stat-label">အကြံပြုချက်</div>
+          <div class="stat-value">${status.yatra}</div>
+        </div>
+      </div>
+    `;
+
+    const weekGrid = document.getElementById("weekGrid");
+    weekGrid.innerHTML = Array.from({ length: 7 }).map((_, i) => {
+      const date = new Date(today);
+      date.setDate(today.getDate() - today.getDay() + i);
+      const dy = date.getFullYear(), dm = date.getMonth() + 1, dd = date.getDate();
+      const dayIdx = date.getDay();
+      const mdi = mmDateInfo(dy, dm, dd);
+      const st = getDayStatus(dayIdx, mdi.mf, mdi.mp);
+      const isToday = date.toDateString() === today.toDateString();
+      return `
+        <div class="day-card ${isToday ? 'today' : ''}">
+          <div class="day-name">${WEEKDAYS_MM[dayIdx]} ${isToday ? '(ယနေ့)' : ''}</div>
+          <div class="day-date">${myNum(dd)}/${myNum(dm)}</div>
+          <div class="day-label ${st.type}">${st.label}</div>
+          <div class="day-hint">${st.yatra}</div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  /* Modal Reader */
+  function openArticleModal(filteredIndex) {
+    const article = state.filteredArticles[filteredIndex];
+    if (!article) return;
+    document.getElementById("modalBadge").textContent = "✦ " + (article.category || "ပညာဒါန");
+    document.getElementById("modalTitle").textContent = article.title || "";
+    const bodyEl = document.getElementById("modalBody");
+    bodyEl.textContent = article.content || article.summary || "အကြောင်းအရာ မရှိသေးပါ။";
+    bodyEl.style.fontSize = `${state.modalFontSize}rem`;
+    document.getElementById("articleModal").classList.add("active");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeModal() {
+    document.getElementById("articleModal").classList.remove("active");
+    document.body.style.overflow = "";
+  }
+
+  function buildExternalMenu() {
+    const menu = document.getElementById("externalMenu");
+    menu.innerHTML = externalWebsites.map((site, idx) => `
+      <button class="dropdown-item" type="button" data-ext-idx="${idx}">
+        <span>${escapeHtml(site.name)}</span>
+        <span style="color:var(--gold)">↗</span>
+      </button>
+    `).join("");
+  }
+
+  /* Event Listeners */
+  document.addEventListener("DOMContentLoaded", () => {
+    document.getElementById("year").textContent = myNum(new Date().getFullYear());
+    buildExternalMenu();
+    initWebsite();
+    renderFaq();
+
+    // Navigation
+    document.getElementById("brandLink").addEventListener("click", e => {
+      e.preventDefault();
+      switchTab("articles");
+    });
+
+    document.querySelectorAll(".nav-item[data-tab]").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab, btn));
+    });
+
+    document.getElementById("navToggle").addEventListener("click", () => {
+      const menu = document.getElementById("navMenu");
+      const isOpen = menu.classList.toggle("open");
+      document.getElementById("navBackdrop").classList.toggle("open", isOpen);
+      document.getElementById("navToggle").setAttribute("aria-expanded", String(isOpen));
+    });
+
+    document.getElementById("navBackdrop").addEventListener("click", closeMobileMenu);
+
+    // Dropdown
+    document.getElementById("networkBtn").addEventListener("click", e => {
+      e.stopPropagation();
+      document.getElementById("netDropdown").classList.toggle("open");
+    });
+    document.addEventListener("click", () => {
+      document.getElementById("netDropdown").classList.remove("open");
+    });
+    document.getElementById("externalMenu").addEventListener("click", e => {
+      const btn = e.target.closest("[data-ext-idx]");
+      if (!btn) return;
+      const site = externalWebsites[Number(btn.dataset.extIdx)];
+      if (!site) return;
+      switchTab("iframe-section", document.getElementById("networkBtn"));
+      document.getElementById("currentSiteTitle").textContent = "လက်ရှိကြည့်ရှုနေသည် — " + site.name;
+      document.getElementById("openExternalTab").href = site.url;
+      document.getElementById("siteFrame").src = site.url;
+      document.getElementById("netDropdown").classList.remove("open");
+    });
+
+    // Category Pills
+    document.getElementById("categoryPills").addEventListener("click", e => {
+      const pill = e.target.closest(".cat-pill");
+      if (!pill) return;
+      document.querySelectorAll(".cat-pill").forEach(p => p.classList.remove("active"));
+      pill.classList.add("active");
+      state.selectedCat = pill.dataset.cat;
+      renderArticles();
+    });
+
+    // Debounced Searches & Clear Buttons
+    document.getElementById("articleSearch").addEventListener("input", debounce(renderArticles, 220));
+    document.getElementById("clearArticleSearch").addEventListener("click", () => {
+      document.getElementById("articleSearch").value = "";
+      renderArticles();
+    });
+
+    document.getElementById("pdfSearch").addEventListener("input", debounce(renderPdfs, 220));
+    document.getElementById("clearPdfSearch").addEventListener("click", () => {
+      document.getElementById("pdfSearch").value = "";
+      renderPdfs();
+    });
+
+    document.getElementById("faqSearch").addEventListener("input", debounce(renderFaq, 220));
+
+    // Refresh Buttons
+    document.getElementById("refreshArticlesBtn").addEventListener("click", e => refreshSheetData(e.currentTarget));
+    document.getElementById("refreshPdfsBtn").addEventListener("click", e => refreshSheetData(e.currentTarget));
+
+    // Article Card Clicks
+    document.getElementById("articlesGrid").addEventListener("click", e => {
+      const btn = e.target.closest("[data-read-idx]");
+      if (btn) openArticleModal(Number(btn.dataset.readIdx));
+    });
+
+    // FAQ Accordion
+    document.getElementById("faqList").addEventListener("click", e => {
+      const qBtn = e.target.closest(".faq-q");
+      if (!qBtn) return;
+      const item = qBtn.parentElement;
+      const wasOpen = item.classList.contains("open");
+      document.querySelectorAll(".faq-item").forEach(el => el.classList.remove("open"));
+      if (!wasOpen) item.classList.add("open");
+    });
+
+    // Modal Controls
+    document.getElementById("articleModal").addEventListener("click", e => {
+      if (e.target === e.currentTarget) closeModal();
+    });
+    document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+    document.getElementById("closeModalFooterBtn").addEventListener("click", closeModal);
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+
+    document.getElementById("fontIncBtn").addEventListener("click", () => {
+      state.modalFontSize = Math.min(1.3, +(state.modalFontSize + 0.08).toFixed(2));
+      document.getElementById("modalBody").style.fontSize = `${state.modalFontSize}rem`;
+    });
+    document.getElementById("fontDecBtn").addEventListener("click", () => {
+      state.modalFontSize = Math.max(0.85, +(state.modalFontSize - 0.08).toFixed(2));
+      document.getElementById("modalBody").style.fontSize = `${state.modalFontSize}rem`;
+    });
+
+    document.getElementById("copyModalBtn").addEventListener("click", async () => {
+      const title = document.getElementById("modalTitle").textContent;
+      const body = document.getElementById("modalBody").textContent;
+      const text = `${title}\n\n${body}\n\n— ဆရာမှော်စက်ရှင် ပညာဒါန`;
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("✓ စာမူကို ကူးယူပြီးပါပြီ");
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast("✓ စာမူကို ကူးယူပြီးပါပြီ");
+      }
+    });
+
+    document.getElementById("shareModalBtn").addEventListener("click", async () => {
+      const title = document.getElementById("modalTitle").textContent;
+      const body = document.getElementById("modalBody").textContent;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title, text: `${title}\n\n${body}` });
+        } catch (_) {}
+      } else {
+        document.getElementById("copyModalBtn").click();
+      }
+    });
+
+    // Back to Top
+    const backTop = document.getElementById("backTop");
+    window.addEventListener("scroll", () => {
+      backTop.classList.toggle("visible", window.scrollY > 360);
+    }, { passive: true });
+    backTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  });
+  </script>
+</body>
+</html>
